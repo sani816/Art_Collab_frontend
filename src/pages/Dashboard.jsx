@@ -4,9 +4,22 @@ import useAuth from "../context/AuthContext";
 import { useNavigate } from "react-router-dom";
 import ProfilePanel from "../pages/ProfileSidebar";
 
+const BACKEND_URL = "https://your-backend.vercel.app";
+
 export default function Dashboard() {
   const { user } = useAuth();
   const navigate = useNavigate();
+
+  export const getProfiles = async () => {
+  try {
+    const res = await fetch(`${BACKEND_URL}/`);
+    if (!res.ok) throw new Error("Failed to fetch profiles");
+    return await res.json();
+  } catch (err) {
+    console.error(err);
+    return [];
+  }
+};
 
   const [avatarUrl, setAvatarUrl] = useState("");
   const [openProfile, setOpenProfile] = useState(false);
